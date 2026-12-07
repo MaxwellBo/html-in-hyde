@@ -194,12 +194,59 @@
   <div id="scene">
 
     <script>
-      document.addEventListener("DOMContentLoaded", async function () {
+      document.addEventListener("DOMContentLoaded", function () {
         const ul = document.getElementById('rsvps');
-        // https://www.val.town/v/mbo/htmlinhydeRSVPs
-        const endpoint = 'https://mbo-htmlinhydersvps.web.val.run';
-
-        const rsvps = await fetch(endpoint).then(response => response.json());
+        // Archived from https://www.val.town/v/mbo/htmlinhydeRSVPs so the
+        // attendee list keeps working after the RSVP backend goes away.
+        const rsvps = [
+          {"name": "Max Bo", "status": "going"},
+          {"name": "sam.o", "status": "going"},
+          {"name": "Lou", "status": "going"},
+          {"name": "Max", "status": "going"},
+          {"name": "Sarah ", "status": "going"},
+          {"name": "Francesca", "status": "going"},
+          {"name": "Jamie", "status": "going"},
+          {"name": "Huw", "status": "going"},
+          {"name": "Jack", "status": "going"},
+          {"name": "Claire 🌺", "status": "going"},
+          {"name": "Jack", "status": "going"},
+          {"name": "Georgia ", "status": "going"},
+          {"name": "hamish", "status": "going"},
+          {"name": "christian", "status": "going"},
+          {"name": "Lily", "status": "going"},
+          {"name": "anna", "status": "going"},
+          {"name": "Charlie 🔥😍😳", "status": "going"},
+          {"name": "Harry", "status": "going"},
+          {"name": "Arig saeed", "status": "going"},
+          {"name": "Anubhav", "status": "going"},
+          {"name": "Joseph", "status": "going"},
+          {"name": "Mia Bueno", "status": "going"},
+          {"name": "Jackie", "status": "going"},
+          {"name": "Liz", "status": "going"},
+          {"name": "max", "status": "going"},
+          {"name": "bryce", "status": "going"},
+          {"name": "Sierra Rodriguez", "status": "going"},
+          {"name": "Bec", "status": "going"},
+          {"name": "Amelia C", "status": "going"},
+          {"name": "Ryan", "status": "going"},
+          {"name": "griffin cant", "status": "going"},
+          {"name": "Annaliese", "status": "going"},
+          {"name": "Jimbo", "status": "going"},
+          {"name": "Hannah", "status": "going"},
+          {"name": "caperon", "status": "maybe"},
+          {"name": "Justin", "status": "going"},
+          {"name": "ange", "status": "going"},
+          {"name": "tom", "status": "going"},
+          {"name": "Reynolds", "status": "going"},
+          {"name": "Kelly ", "status": "going"},
+          {"name": "Kelli Zhao", "status": "going"},
+          {"name": "Annabelle", "status": "going"},
+          {"name": "Jennifer ", "status": "going"},
+          {"name": "wilson", "status": "going"},
+          {"name": "Offy", "status": "going"},
+          {"name": "Erica", "status": "going"},
+          {"name": "Fernando", "status": "going"}
+        ];
         
         for (const { name, status } of rsvps) {
           const li = document.createElement('li');
