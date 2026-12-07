@@ -996,7 +996,7 @@
     </div>
   </div>
   <div id="col2">
-    <form id="rsvp" action="https://mbo-html_in_hyde_1.web.val.run/rsvps" method="POST" enctype="multipart/form-data">
+    <form id="rsvp" method="POST" enctype="multipart/form-data">
       <fieldset>
       <legend>RSVP</legend>
       <input type="email" name="email" placeholder="Email (for reminder)" required />
@@ -1019,9 +1019,9 @@
       <br />
       <br />
 
-      <button id="going" type="submit" name="status" value="going">Going</button>
-      <button type="submit" name="status" value="maybe">Maybe</button>
-      <button type="submit" name="status" value="can't come">Can't come</button>
+      <button id="going" type="submit" name="status" value="going" disabled>Going</button>
+      <button type="submit" name="status" value="maybe" disabled>Maybe</button>
+      <button type="submit" name="status" value="can't come" disabled>Can't come</button>
       <i>(Resubmit your RSVP with the same email to change status, color or photo)</i>
       </fieldset>
     </form>

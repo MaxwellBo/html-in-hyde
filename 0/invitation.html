@@ -294,11 +294,11 @@
     </div>
     <!-- https://www.val.town/v/mbo/htmlinhydeRSVPs -->
     
-    <form id="rsvp" action="https://mbo-htmlinhydersvps.web.val.run" method="POST">
+    <form id="rsvp" method="POST">
       <input type="text" name="name" placeholder="Name" />
       <input type="email" name="email" placeholder="Email (for reminder)" />
-      <button type="submit" name="status" value="going">Going</button>
-      <button type="submit" name="status" value="maybe">Maybe</button>
+      <button type="submit" name="status" value="going" disabled>Going</button>
+      <button type="submit" name="status" value="maybe" disabled>Maybe</button>
     </form>
     <img id="tree1" src="img/tree1.png" alt="tree" />
     <h2 id="brat">brat</h2>
