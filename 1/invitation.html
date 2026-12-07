@@ -708,6 +708,16 @@
     }
     ]`);
 
+    // Carriage photos archived from https://mbo-html-in-hyde-1.val.run/image?index=N,
+    // keyed by RSVP index.
+    const images = {
+      0: "0.png", 1: "1.jpg", 2: "2.png", 3: "3.png", 7: "7.jpg", 9: "9.jpg",
+      10: "10.jpg", 17: "17.jpg", 18: "18.png", 21: "21.jpg", 26: "26.jpg",
+      28: "28.jpg", 30: "30.jpg", 47: "47.jpg", 49: "49.jpg", 50: "50.gif",
+      51: "51.png", 52: "52.jpg", 53: "53.jpg", 55: "55.jpg", 59: "59.jpg",
+      60: "60.png", 62: "62.jpg", 71: "71.jpg"
+    };
+
     let j = 0;
 
     for (let i = 0; i < rsvps.length; i++) {
@@ -750,16 +760,12 @@
 
         animateCarriage(j);
 
-        fetch(`https://mbo-html-in-hyde-1.val.run/image?index=${i}`)
-          .then(res => res.text())
-          .then(imageb64 => {
-            if (imageb64 && imageb64 !== 'NULL') {
-              const imageElement = document.createElement('img');
-              imageElement.className = 'avatar';
-              imageElement.src = imageb64;
-              carriage.appendChild(imageElement);
-            }
-          });
+        if (images[i]) {
+          const imageElement = document.createElement('img');
+          imageElement.className = 'avatar';
+          imageElement.src = `rsvps/${images[i]}`;
+          carriage.appendChild(imageElement);
+        }
 
         j++;
       }
@@ -996,7 +1002,7 @@
     </div>
   </div>
   <div id="col2">
-    <form id="rsvp" action="https://mbo-html_in_hyde_1.web.val.run/rsvps" method="POST" enctype="multipart/form-data">
+    <form id="rsvp" method="POST" enctype="multipart/form-data">
       <fieldset>
       <legend>RSVP</legend>
       <input type="email" name="email" placeholder="Email (for reminder)" required />
@@ -1019,10 +1025,9 @@
       <br />
       <br />
 
-      <button id="going" type="submit" name="status" value="going">Going</button>
-      <button type="submit" name="status" value="maybe">Maybe</button>
-      <button type="submit" name="status" value="can't come">Can't come</button>
-      <i>(Resubmit your RSVP with the same email to change status, color or photo)</i>
+      <button id="going" type="submit" name="status" value="going" disabled>Going</button>
+      <button type="submit" name="status" value="maybe" disabled>Maybe</button>
+      <button type="submit" name="status" value="can't come" disabled>Can't come</button>
       </fieldset>
     </form>
     <script>
